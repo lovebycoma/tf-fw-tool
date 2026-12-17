@@ -30,6 +30,7 @@ src/paths.rs host.rs fmt.rs hash.rs   폴더 구조, 호스트(USB 권한·드�
 data/magisk/      plf.rc, plf-boot.sh, plf-hide.sh (ramdisk overlay.d 에 들어가는 부팅 스크립트, 바이너리에 내장)
 data/modules/     plf-audio-fix, plf-black-backlight (Magisk 판에 고를 수 있는 모듈, 직접 만든 것, 바이너리에 내장)
 tests/            artifacts.rs(예전 도구 결과와 바이트 비교) i18n_keys.rs(ko.ftl 형식·빠진 키·안 쓰는 키)
+src/terminal.rs   터미널 없이 열면(파일 관리자에서 더블클릭) 기본 터미널로 다시 실행, 오류로 끝나면 Enter 까지 창 유지
 .github/workflows/release.yml  main 에 push 할 때만: 검사 + Linux(musl 정적)·Windows 빌드 + Release v<버전> (버전당 한 번)
 ```
 
@@ -130,6 +131,7 @@ Windows 는 `x86_64-pc-windows-gnu` 교차 빌드로 컴파일만 확인했다(�
 
 ## 브랜치·릴리스
 
+- 커밋 메시지는 Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `ci:`, `chore:` …, 필요하면 `feat(build):` 처럼 범위, 호환이 깨지면 `!`).
 - 작업은 `dev` 브랜치. `main` 에 merge(push)할 때만 GitHub Actions 가 검사·빌드하고 Release `v<Cargo 버전>` 을 만든다(이미 있으면 건너뜀 → 새로 내려면 버전을 올린다).
 - 저장소는 아직 private (README 를 마친 뒤 public, TODO.md).
 

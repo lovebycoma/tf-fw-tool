@@ -16,4 +16,5 @@ pub mod host;
 pub mod i18n;
 pub mod paths;
 pub mod pins;
+pub mod terminal;
 pub mod ui;

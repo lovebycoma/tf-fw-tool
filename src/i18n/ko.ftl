@@ -18,6 +18,7 @@ ui-quit = 종료
 ui-main-hint = 번호를 누르면 그 단계의 설명과 실행 메뉴가 나옵니다 (Enter 없이 바로). 실행 기록은 터미널 스크롤로 다시 볼 수 있습니다.
 ui-running-hint = 중단하려면 Esc 또는 Ctrl+C (확인 후 안전한 지점에서 멈춥니다)
 ui-press-any = 아무 키나 누르면 처음 화면으로 돌아갑니다
+ui-press-enter-exit = Enter 를 누르면 창을 닫습니다
 ui-ctrl-c-again = 2초 안에 Ctrl+C 를 한 번 더 누르면 종료합니다
 ui-next = 다음 단계
 ui-all-done = 모든 단계 완료

@@ -19,7 +19,21 @@ struct State {
     build: Option<build::Build>,
 }
 
-fn main() -> Result<()> {
+fn main() -> std::process::ExitCode {
+    if tf_lineageos::terminal::ensure() {
+        return std::process::ExitCode::SUCCESS;
+    }
+    match run() {
+        Ok(()) => std::process::ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("{e:#}");
+            tf_lineageos::terminal::pause_on_error();
+            std::process::ExitCode::FAILURE
+        }
+    }
+}
+
+fn run() -> Result<()> {
     ui::run(
         App {
             id: "lineageos",
