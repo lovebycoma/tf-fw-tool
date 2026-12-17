@@ -23,8 +23,10 @@ macro_rules! embed {
 type Files = &'static [(&'static str, &'static [u8])];
 
 /// Bundled module (id, files).
-const BUNDLED: &[(&str, Files)] =
-    &[embed!("plf-audio-fix", ["module.prop", "post-fs-data.sh"]), embed!("plf-black-backlight", ["module.prop", "service.sh"])];
+const BUNDLED: &[(&str, Files)] = &[
+    embed!("plf-audio-fix", ["module.prop", "system.prop", "post-fs-data.sh", "service.sh"]),
+    embed!("plf-black-backlight", ["module.prop", "service.sh"]),
+];
 
 /// Bundled modules.
 pub fn bundled() -> Result<Vec<Module>> {

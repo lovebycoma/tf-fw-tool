@@ -71,7 +71,10 @@ Folders created at runtime (git-ignored): `downloads/` (**all** external files a
   when the plf_magisk index changes (first boot, reinstall) (before Magisk's post-fs-data, so they apply from the first boot; permissions and system_file label same as a Magisk app install).
   A module the user deleted is not re-added until its content changes; a disabled module stays disabled across updates.
   - plf-audio-fix: ~3 s of noise after sound ends = during AudioFlinger output standby (ro.audio.flinger_standbytime_ms, default 3000) the ES8316 driver
-    keeps the speaker amp (spk-con GPIO, off when muted) on. resetprop to 300 ms on post-fs-data (/data/adb/plf/audio-fix.conf). Not verified on real hardware.
+    keeps the speaker amp (spk-con GPIO, off when muted) on. 300 ms via the module's system.prop (rewritten from /data/adb/plf/audio-fix.conf by post-fs-data.sh,
+    which also calls resetprop). service.sh writes the effective AudioFlinger "Standby delay" into the module description (visible in the Magisk app, no adb needed).
+    v1 (resetprop only) did not work on real hardware: hiss still ~3 s, cause unknown (2026-12-18). Stock 799 has no fix for this either:
+    same HAL (vendor), stock libaudioflinger uses the AOSP 3 s default, nothing touches the Sunmi es8316 driver's spk_gain/hp_gain.
   - plf-black-backlight: when the whole screen is black, set /sys/class/backlight/backlight/brightness (0–255) to 0. cmp of raw screencap against a black reference
     file (header skipped, alpha ff/00) — stops at the first differing byte, so normal screens are cheap. No existing module does this (surveyed 2026-12).
   - plf-microg: official APKs from the latest microg/GmsCore release (com.google.android.gms-*, com.android.vending-*, excluding -hw) as priv-app
