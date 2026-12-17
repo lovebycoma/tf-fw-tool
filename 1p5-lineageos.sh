@@ -7,7 +7,7 @@ if command -v cargo >/dev/null 2>&1; then
 elif [ -x target/release/1p5-lineageos ]; then
   exec target/release/1p5-lineageos "$@"
 else
-  echo "Rust(cargo)가 필요합니다. https://rustup.rs 의 안내대로 설치한 뒤 다시 실행하세요." >&2
-  echo "(배포판 패키지도 됩니다: Arch 'pacman -S rust', Debian/Ubuntu 'apt install cargo')" >&2
+  echo "Rust (cargo) is required. Install it from https://rustup.rs and run this again." >&2
+  echo "(Distro packages work too: Arch 'pacman -S rust', Debian/Ubuntu 'apt install cargo')" >&2
   exit 1
 fi

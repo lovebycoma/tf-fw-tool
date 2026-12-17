@@ -116,7 +116,7 @@ pub fn module(ctx: &Ctx, dl: &Path) -> Result<Module> {
             "module.prop".into(),
             format!(
                 "id={ID}\nname=microG (Toss Front 1.5)\nversion={gv}\nversionCode={}\nauthor=tf-fw-tool\n\
-                 description=microG Services {gv} + Companion {vv} (official microg/GmsCore release). GApps 없이 푸시·위치·계정.\n",
+                 description=microG Services {gv} + Companion {vv} (official microg/GmsCore release). Push, location and accounts without GApps.\n",
                 gv.parse::<u64>().unwrap_or(1)
             )
             .into_bytes(),

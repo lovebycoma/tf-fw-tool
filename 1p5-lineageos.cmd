@@ -10,7 +10,7 @@ if %errorlevel%==0 (
   "target\release\1p5-lineageos.exe" %*
 ) else (
   echo Rust ^(cargo^) is required. Install it from https://rustup.rs and run this again.
-  echo Rust^(cargo^)가 필요합니다. https://rustup.rs 에서 설치한 뒤 다시 실행하세요.
+  echo Rust ^(cargo^) is required. Install it from https://rustup.rs and run this again.
   pause
   exit /b 1
 )

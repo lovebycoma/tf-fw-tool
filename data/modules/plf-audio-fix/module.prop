@@ -3,4 +3,4 @@ name=Speaker hiss fix (Toss Front 1.5)
 version=1
 versionCode=1
 author=tf-fw-tool
-description=소리가 끝난 뒤 약 3초 동안 나는 '스으' 잡음을 줄입니다 (오디오 출력 대기 시간 3초 → 0.3초). 설정: /data/adb/plf/audio-fix.conf
+description=Removes the ~3 s speaker hiss after a sound ends (audio output standby 3 s -> 0.3 s). Settings: /data/adb/plf/audio-fix.conf
