@@ -8,7 +8,7 @@
 
 | 설치되는 것 | 실행 |
 |---|---|
-| LineageOS 23.2 (Android 16) GSI. **Magisk 판**(최신 Magisk, 루팅 숨기기 자동 설정 + 빌드 때 골라 넣는 모듈·앱: 최신 microG, 스피커 잡음 수정, 검은 화면 백라이트 끄기, 최신 Shizuku Next) 또는 vanilla 판(루트 없음). 구글 앱(GApps) 없음 | Linux `./1p5-lineageos.sh` · Windows `1p5-lineageos.cmd` |
+| LineageOS 23.2 (Android 16) GSI. **Magisk 판**(최신 Magisk, 루팅 숨기기 자동 설정 + 빌드 때 골라 넣는 모듈·앱: 최신 microG, 스피커 잡음 수정, 검은 화면 백라이트 끄기, 최신 Shizuku Next) 또는 vanilla 판(루트 없음). 구글 앱(GApps) 없음 | [Releases](../../releases) 에서 받기 |
 
 > **PLF00WH(1세대)와 2세대에는 쓰지 마세요.** 이 프로젝트는 어떠한 보증도 하지 않습니다. 데이터 손실·부팅 실패·기기 손상의 책임은 사용자에게 있습니다.
 
@@ -17,13 +17,13 @@
 - PC: Linux 또는 Windows (x86-64), 여유 공간 약 25 GB
 - Micro USB(5핀) **데이터** 케이블 (충전 전용 케이블은 인식되지 않습니다)
 - 기기 전원 어댑터, 금속 핀셋 (필요할 때만)
-- [Rust](https://rustup.rs) — 처음 실행할 때 프로그램을 빌드합니다. Windows 는 설치 중 안내되는 Visual Studio Build Tools 도 필요합니다.
+- 이 프로그램: [Releases](../../releases) 에서 Linux 는 `1p5-lineageos-linux-x86_64`, Windows 는 `1p5-lineageos-windows-x86_64.exe` 하나만 받으면 됩니다 (설치 필요 없음).
 
 그 밖의 도구(rkdeveloptool, android-tools, RKDevTool, Python 등)는 필요 없습니다. 필요한 파일은 프로그램이 `downloads/` 에 받고 SHA-256 으로 확인합니다.
 
 ## 사용법
 
-1. 이 폴더에서 실행합니다: Linux `./1p5-lineageos.sh`, Windows `1p5-lineageos.cmd` 더블클릭.
+1. 받은 파일을 빈 폴더에 두고 실행합니다: Linux `chmod +x 1p5-lineageos-linux-x86_64 && ./1p5-lineageos-linux-x86_64`, Windows 는 `.exe` 더블클릭. 필요한 폴더(downloads/, backup/, output/)는 실행 파일 옆에 만들어집니다.
 2. 첫 화면에서 **Enter** 를 누르면 아직 끝나지 않은 첫 단계가 실행됩니다. 단계 번호(숫자 키, Enter 없이)를 누르면 그 단계의 설명이 나오고 **1**(실행)로 그 단계만 실행합니다. **0** 은 뒤로·취소·종료입니다. 실행 중 중단은 Esc 또는 Ctrl+C (확인 후 안전한 지점에서 멈춤).
    - 준비 → 기기 연결 → 백업 → 빌드(Magisk / vanilla 고르기, Magisk 판은 넣을 모듈·앱 고르기, GSI·Magisk 등 내려받기) → 설치
 3. 백업 단계는 기기 전체를 `backup/` 에 저장합니다. **이 폴더는 순정으로 돌아가는 유일한 수단입니다.** 다른 곳에도 복사해 두고, 다른 사람과 공유하지 마세요.
@@ -37,7 +37,7 @@
 ## 폴더
 
 ```text
-1p5-lineageos.sh/.cmd   실행
+.github/                Release 빌드 (main 브랜치에 push 할 때)
 src/                    프로그램 소스 (build/ 이미지 만들기, device/ USB·백업·복구, format/ GPT·super·ext4·boot.img·AVB, ui.rs 화면)
 src/i18n/ko.ftl         화면 문구 (다른 언어는 같은 폴더에 복사해 번역)
 data/                   기기에 들어가는 부팅 스크립트·Magisk 모듈

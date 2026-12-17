@@ -1,7 +1,7 @@
 # AGENTS.md — 이 저장소에서 일하는 에이전트·개발자용 안내
 
 토스 프론트 1.5 (Sunmi **PLF02WH**, RK3399, 순정 Android 11) 에 **LineageOS 23.2 (+ Magisk)** 를
-"누구나 쉽게" 설치하는 Rust TUI 도구 (실행 파일 `1p5-lineageos`, GitHub 저장소 이름 `tf-fw-tool`). 사용자는 `./1p5-lineageos.sh` / `1p5-lineageos.cmd` 만 실행한다.
+"누구나 쉽게" 설치하는 Rust TUI 도구 (실행 파일 `1p5-lineageos`, GitHub 저장소 이름 `tf-fw-tool`). 사용자는 GitHub Releases 의 실행 파일 하나(Linux `1p5-lineageos-linux-x86_64`, Windows `1p5-lineageos-windows-x86_64.exe`)만 받아 실행한다. 개발은 `cargo run --release`.
 화면은 페이지식 번호 메뉴(crossterm, 전체 화면 TUI 아님)다: 첫 화면의 **진행 절차**(번호 붙은 단계 + 도구)에서 숫자 키 하나로 단계 화면(설명 + `1` 실행 / `0` 뒤로)을 열고,
 `Enter` 는 순서상 아직 끝나지 않은 첫 단계를 실행한다. 실행 기록은 일반 터미널 출력(스크롤백)이고, 질문은 그 자리에 번호 선택(숫자 바로), 여러 개 고르기(`[x]` 목록, 숫자 = 켜기/끄기, Enter = 확인) 또는 입력(+Enter)으로 나온다. 별도 문서는 없다 — **설명은 화면 문구(src/i18n/ko.ftl)가 전부**다.
 
@@ -30,7 +30,7 @@ src/paths.rs host.rs fmt.rs hash.rs   폴더 구조, 호스트(USB 권한·드�
 data/magisk/      plf.rc, plf-boot.sh, plf-hide.sh (ramdisk overlay.d 에 들어가는 부팅 스크립트, 바이너리에 내장)
 data/modules/     plf-audio-fix, plf-black-backlight (Magisk 판에 고를 수 있는 모듈, 직접 만든 것, 바이너리에 내장)
 tests/            artifacts.rs(예전 도구 결과와 바이트 비교) i18n_keys.rs(ko.ftl 형식·빠진 키·안 쓰는 키)
-1p5-lineageos.sh/.cmd  실행기 (cargo run --release --bin 1p5-lineageos, 없으면 target/release 바이너리)
+.github/workflows/release.yml  main 에 push 할 때만: 검사 + Linux(musl 정적)·Windows 빌드 + Release v<버전> (버전당 한 번)
 ```
 
 실행 중 만드는 폴더 (git 제외): `downloads/`(외부 파일·도구 **전부** 여기), `backup/`(기기 백업, 비공개),
@@ -104,7 +104,7 @@ tests/            artifacts.rs(예전 도구 결과와 바이트 비교) i18n_ke
 ## 코드 규칙
 
 - 식별자·주석: 식별자와 주석은 영어. 주석은 간결하게, 코드를 되풀이하지 말고 이유·사실(기기 특성, 형식, 안전)만 짧게.
-- 언어 파일로 번역할 수 없는 사용자 문구(module.prop, 실행기 메시지, 기기 쪽 로그)는 영어로 쓴다.
+- 언어 파일로 번역할 수 없는 사용자 문구(module.prop, 기기 쪽 로그)는 영어로 쓴다.
 - **사용자에게 보이는 문구는 전부 `tr!("key", args…)` + `src/i18n/ko.ftl`**. 키를 추가·삭제하면 ko.ftl 도 함께 고친다
   (`tests/i18n_keys.rs` 가 빠진 키·안 쓰는 키를 잡는다). 형식 모듈(gpt/lp/ext4/avb/bootimg)의 저수준 오류는 영어 그대로 두고
   상위에서 번역된 context 를 붙인다. 확인 단어(FLASH/RESTORE)는 번역하지 않는다.
@@ -127,6 +127,11 @@ cargo test --release -- --ignored   # 로컬 백업 + GSI + 최신 Magisk(+ 모�
 화면은 tmux 로 확인 (키: 숫자 = 메뉴 고르기, Enter = 다음 단계, 0 = 뒤로/취소/종료): `tmux new -d -s t -x 112 -y 34 target/release/1p5-lineageos; tmux send-keys -t t 4; tmux capture-pane -t t -p`.
 ko.ftl 은 한 줄 = 한 키여야 한다 (줄바꿈은 `\n`). `i18n_keys` 테스트가 형식·빠진 키·안 쓰는 키를 검사한다.
 Windows 는 `x86_64-pc-windows-gnu` 교차 빌드로 컴파일만 확인했다(실기 Windows 미검증).
+
+## 브랜치·릴리스
+
+- 작업은 `dev` 브랜치. `main` 에 merge(push)할 때만 GitHub Actions 가 검사·빌드하고 Release `v<Cargo 버전>` 을 만든다(이미 있으면 건너뜀 → 새로 내려면 버전을 올린다).
+- 저장소는 아직 private (README 를 마친 뒤 public, TODO.md).
 
 ## 상태 (2026-11-29)
 
