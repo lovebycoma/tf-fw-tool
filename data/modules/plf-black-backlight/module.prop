@@ -1,0 +1,6 @@
+id=plf-black-backlight
+name=Black screen backlight off (Toss Front 1.5)
+version=1
+versionCode=1
+author=tf-fw-tool
+description=화면 전체가 검정이면 백라이트를 끄고, 무엇이든 나타나면 다시 켭니다. 설정: /data/adb/plf/black-backlight.conf
