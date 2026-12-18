@@ -175,4 +175,4 @@ Rust 1.93 이상. 구조와 기기 관련 사실은 [AGENTS.md](AGENTS.md), 남�
 
 ## 라이선스와 출처
 
-코드는 MIT. 내려받는 파일(LineageOS GSI, Magisk, microG, Shizuku Next, RAM Loader, Zadig)은 각자의 라이선스를 따릅니다. 참고 자료와 출처는 [NOTICE.md](NOTICE.md).
+코드는 [MIT](LICENSE). 내려받는 파일(LineageOS GSI, Magisk, microG, Shizuku Next, RAM Loader, Zadig)은 각자의 라이선스를 따릅니다. 참고 자료와 출처는 [NOTICE.md](NOTICE.md).
