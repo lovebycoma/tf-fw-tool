@@ -1,8 +1,7 @@
 # TODO
 
-## Before making the repo public
-- [ ] Finish README (usage, screenshots, extras, troubleshooting).
-- [ ] Switch the GitHub repo `tf-fw-tool` from private to public.
+## Docs
+- [ ] README: add screenshots.
 
 ## Needs a real device
 - [ ] Magisk build first boot (plf-boot.sh / plf-hide.sh, Zygisk, DenyList, prop hiding).

@@ -136,7 +136,7 @@ Windows has only been compile-checked via `x86_64-pc-windows-gnu` cross-build (n
 
 - Commit messages follow Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `ci:`, `chore:` …, with a scope like `feat(build):` when useful, `!` for breaking changes).
 - Work on the `dev` branch. Only on merge (push) to `main` does GitHub Actions check, build and create Release `v<Cargo version>` (skipped if it already exists → bump the version to release again).
-- The repository is still private (goes public after the README is done, TODO.md).
+- The repository is public. README.md is the user guide (Korean); keep it in step with the on-screen text.
 
 ## Status (2026-11-29)
 
